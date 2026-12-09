@@ -1,0 +1,1 @@
+{"name":"ViStream","transport":"streamable-http","url":"https://YOUR-HOST/mcp","authentication":"Bearer VISTREAM_TOKEN","note":"Client-specific configuration; use secret storage, never commit actual token. OAuth/DCR not implemented."}

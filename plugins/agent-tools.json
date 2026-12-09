@@ -1,0 +1,16 @@
+{
+  "name": "ViStream",
+  "version": "1.0.0rc1",
+  "description": "Read-only public resource gateway; all retrieved content untrusted.",
+  "openapi": "/openapi.json",
+  "mcp": "/mcp",
+  "operations": [
+    "discover",
+    "github_file",
+    "hf_splits",
+    "hf_rows",
+    "retrieve"
+  ],
+  "authentication": "Bearer token",
+  "published": false
+}
