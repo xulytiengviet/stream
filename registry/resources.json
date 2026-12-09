@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "candidates-unverified",
+  "resources": [
+    {
+      "provider": "hf-dataset",
+      "id": "HuggingFaceFW/fineweb-2",
+      "config": "vie_Latn",
+      "role": "Vietnamese corpus"
+    },
+    {
+      "provider": "hf-model",
+      "id": "vinai/PhoGPT-4B-Chat",
+      "role": "pretrained generation metadata"
+    },
+    {
+      "provider": "github",
+      "id": "xulytiengviet/Vcorplus",
+      "role": "Vietnamese corpus infrastructure"
+    },
+    {
+      "provider": "github",
+      "id": "xulytiengviet/Database",
+      "role": "Vietnamese resource catalog"
+    },
+    {
+      "provider": "github",
+      "id": "tamnd/gao",
+      "role": "Vietnamese NLP resources"
+    }
+  ]
+}

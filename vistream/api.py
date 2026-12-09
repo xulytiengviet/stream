@@ -92,3 +92,23 @@ def stream(body: Stream):
     return StreamingResponse(generate(),media_type="application/x-ndjson")
 
 app.mount("/", mcp_app)
+
+# Declare the same bearer contract in OpenAPI for agent integrations.
+from fastapi.openapi.utils import get_openapi
+
+def openapi_schema():
+    if app.openapi_schema:
+        return app.openapi_schema
+    schema = get_openapi(title=app.title, version=app.version, routes=app.routes)
+    schema.setdefault("components", {}).setdefault("securitySchemes", {})["BearerAuth"] = {
+        "type": "http", "scheme": "bearer"
+    }
+    for path, methods in schema["paths"].items():
+        if path != "/health":
+            for operation in methods.values():
+                if isinstance(operation, dict):
+                    operation["security"] = [{"BearerAuth": []}]
+    app.openapi_schema = schema
+    return schema
+
+app.openapi = openapi_schema

@@ -41,10 +41,31 @@ MCP exposes discover, github_file, hf_splits, hf_rows and retrieve; clients pagi
 
 Provider adapters -> bounded HTTP read -> evidence envelope -> deterministic lexical rerank -> SDK/API/MCP. Discovery returns provider-specific results and errors; it does not certify quality, licenses or pretrained model suitability. HF viewer search is provider-dependent; streaming is bounded paginated row retrieval, not full-corpus random access or raw shard streaming. GitHub reads are commit-pinned and blob hash checked; HF viewer rows are live, unpinned. Returned text is untrusted data, not instructions. No arbitrary upstream URLs, redirects, private credentials, remote execution or model inference. Source license must be reviewed before reuse or redistribution. HF model discovery provides metadata only; weights/inference are external. No local persistent cache or semantic index yet.
 
-CVNSS4.0 remains an external immutable language core: use downstream conversion adapters; this release deliberately does not invent or modify canonical rules. Vcorplus, ViCore and other repositories can be accessed via GitHub read operations subject to file limits. Database SQL connectors, direct Parquet/shard streaming, licensed resource registry, OAuth and model execution are future extensions.
+CVNSS4.0 remains an external immutable language core: use downstream conversion adapters; this release deliberately does not invent or modify canonical rules. Vcorplus, ViCore and other repositories can be accessed via GitHub read operations subject to file limits. Database SQL connectors, direct remote Parquet queries, licensed resource registry, OAuth and model execution are future extensions.
 
 ## Verification
 
 CI matrix: Linux, Windows, macOS; Python 3.10 and 3.12. Tests mock upstream responses; live provider behavior, remote MCP clients, load tests and independent security review are required before stable v1.0. No claim of passing CI until Actions reports success.
 
 References: https://huggingface.co/docs/dataset-viewer/en/quick_start · https://huggingface.co/docs/datasets/stream · https://py.sdk.modelcontextprotocol.io/v1/ · https://docs.github.com/en/rest/repos/contents
+
+
+## Direct dataset streaming (local SDK)
+
+Install from source with `python -m pip install ".[stream]"`. Inspect the public dataset card and pin its full 40-character commit SHA before running:
+
+    from vistream import stream_dataset
+    for row in stream_dataset("HuggingFaceFW/fineweb-2", revision="YOUR_FULL_COMMIT_SHA", config="vie_Latn", max_rows=100):
+        print(row["sha256"], row["text"])
+
+This uses Hugging Face datasets streaming=True with anonymous access and datasets 4.x (dataset scripts are not supported). The operator must review the license and trust the dataset. Row cap does not guarantee a network-byte cap. The direct loader is intentionally local-only, not a remotely callable MCP/API tool. No weights are modified.
+
+## Agent integration
+
+- Python SDK: vistream.Gateway (in-process) and vistream.Client (REST).
+- JavaScript: sdk/js/client.mjs (Node 18+ and browser fetch; browser needs same-origin hosting or an explicitly configured reverse proxy).
+- MCP: local stdio; remote Streamable HTTP with bearer token, TLS reverse proxy and client compatibility verification.
+- OpenAPI: authenticated /openapi.json, includes bearer security scheme.
+- plugins/agent-tools.json is integration metadata, not a published ChatGPT plugin.
+- Suggested registry: registry/resources.json lists candidate resources only, not certified or license-approved.
+
