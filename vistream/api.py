@@ -20,7 +20,7 @@ app = FastAPI(title="ViStream", version="1.0.0rc1", lifespan=lifespan)
 
 @app.middleware("http")
 async def auth(request: Request, call_next):
-    if request.method in ("GET", "HEAD") and request.url.path in ("/health", "/studio/", "/studio/index.html", "/studio/style.css", "/studio/studio.mjs"):
+    if request.method in ("GET", "HEAD") and request.url.path in ("/health", "/studio", "/studio/", "/studio/index.html", "/studio/style.css", "/studio/studio.mjs"):
         return await call_next(request)
     token = os.environ.get("VISTREAM_TOKEN","")
     supplied = request.headers.get("authorization","")

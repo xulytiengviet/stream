@@ -27,6 +27,7 @@ UMask=0077
 WantedBy=default.target
 EOF
 systemctl --user daemon-reload
-systemctl --user enable --now vistream.service
+systemctl --user enable vistream.service
+systemctl --user restart vistream.service
 echo "Studio: http://127.0.0.1:8766/studio/"
 echo "View token privately: cat ~/.config/vistream/token"
