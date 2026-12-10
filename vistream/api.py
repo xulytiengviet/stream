@@ -20,7 +20,7 @@ app = FastAPI(title="ViStream", version="1.0.0rc1", lifespan=lifespan)
 
 @app.middleware("http")
 async def auth(request: Request, call_next):
-    if request.url.path == "/health":
+    if request.method in ("GET", "HEAD") and request.url.path in ("/health", "/studio/", "/studio/index.html", "/studio/style.css", "/studio/studio.mjs"):
         return await call_next(request)
     token = os.environ.get("VISTREAM_TOKEN","")
     supplied = request.headers.get("authorization","")
@@ -91,6 +91,10 @@ def stream(body: Stream):
             yield json.dumps({"type":"error","status":e.status,"message":str(e)})+"\n"
     return StreamingResponse(generate(),media_type="application/x-ndjson")
 
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+app.mount("/studio", StaticFiles(directory=Path(__file__).parent / "studio", html=True), name="studio")
 app.mount("/", mcp_app)
 
 # Declare the same bearer contract in OpenAPI for agent integrations.

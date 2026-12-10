@@ -1,0 +1,12 @@
+{
+  "schema": "vios.stream/1",
+  "api": "/v1",
+  "studio": "http://127.0.0.1:8766/studio/",
+  "health": "http://127.0.0.1:8766/health",
+  "referenceHardware": "orangepi-zero3-4gb",
+  "host": "linux-arm64",
+  "auth": "Bearer",
+  "tritABI": "unchanged",
+  "mode": "read-only",
+  "physicalValidation": "pending"
+}

@@ -69,3 +69,7 @@ This uses Hugging Face datasets streaming=True with anonymous access and dataset
 - plugins/agent-tools.json is integration metadata, not a published ChatGPT plugin.
 - Suggested registry: registry/resources.json lists candidate resources only, not certified or license-approved.
 
+
+## ViOS Micro / Studio
+
+[ViOS integration](docs/VIOS.md) · [Compatibility contract](compatibility.json) · [Pages Studio](https://xulytiengviet.github.io/stream/). Install on Linux host with `bash scripts/install-vios.sh`. Studio is served at `http://127.0.0.1:8766/studio/`; only static assets and liveness are unauthenticated. Public Pages supports public metadata search, not remote Gateway execution. Physical ARM64 tests pending.

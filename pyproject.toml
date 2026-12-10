@@ -16,3 +16,6 @@ vistream = "vistream.cli:main"
 [tool.setuptools.packages.find]
 include = ["vistream*"]
 
+
+[tool.setuptools.package-data]
+vistream = ["studio/*.html", "studio/*.css", "studio/*.mjs"]
